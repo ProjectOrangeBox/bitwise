@@ -1,0 +1,31 @@
+{
+    "name": "orange/bitwise",
+    "description": "Bitwise flag helper for combining and checking named bit values.",
+    "type": "library",
+    "homepage": "https://github.com/ProjectOrangeBox/bitwise",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Don Myers",
+            "email": "donmyers@me.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/ProjectOrangeBox/bitwise/issues",
+        "source": "https://github.com/ProjectOrangeBox/bitwise"
+    },
+    "require": {
+        "php": ">=8.4",
+        "orange/framework": "dev-main"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "peels\\bitwise\\": "src/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
