@@ -1,6 +1,6 @@
 <?php
 
-use peels\bitwise\BitWise;
+use orange\bitwise\BitWise;
 
 final class BitwiseTest extends unitTestHelper
 {

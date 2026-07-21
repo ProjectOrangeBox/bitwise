@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace peels\bitwise\exceptions;
+namespace orange\bitwise\exceptions;
 
 use orange\framework\exceptions\OrangeException;
 

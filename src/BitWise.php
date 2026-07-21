@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace peels\bitwise;
+namespace orange\bitwise;
 
 use orange\framework\base\Factory;
-use peels\bitwise\exceptions\BitNotFound;
+use orange\bitwise\exceptions\BitNotFound;
 
 /**
  * Manage named bitwise flags and provide helpers to inspect and mutate them.

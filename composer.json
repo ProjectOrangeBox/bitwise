@@ -23,7 +23,7 @@
     },
     "autoload": {
         "psr-4": {
-            "peels\\bitwise\\": "src/"
+            "orange\\bitwise\\": "src/"
         }
     },
     "minimum-stability": "dev",

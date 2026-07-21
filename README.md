@@ -17,7 +17,7 @@
 ## Usage Overview
 
 ```php
-use peels\bitwise\BitWise;
+use orange\bitwise\BitWise;
 
 // not a singleton - getInstance() (via Factory) returns a new instance every call
 $bitwise = BitWise::getInstance(['error', 'warning']);
