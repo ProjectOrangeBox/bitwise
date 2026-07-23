@@ -33,7 +33,7 @@ class BitWise extends Factory
         // these are always available
         $this->addBitValue('ALWAYS', 0, false);
         $this->addBitValue('NONE', 0, false);
-        $this->addBitValue('EVERYTHING', pow(2, $this->maximumBits) - 1, false);
+        $this->addBitValue('EVERYTHING', 2 ** $this->maximumBits - 1, false);
     }
 
     /**
@@ -254,7 +254,7 @@ class BitWise extends Factory
         // if the bit is new, validate the value
         if (!isset($this->bits[$bit])) {
             // ensure we don't exceed the maximum number of bits
-            if ($value >= pow(2, $this->maximumBits)) {
+            if ($value >= 2 ** $this->maximumBits) {
                 throw new \OverflowException("Cannot add bit '{$bit}': maximum number of bits ({$this->maximumBits}) exceeded.");
             }
             // ensure the value is not already assigned to another bit
