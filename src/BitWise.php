@@ -63,9 +63,9 @@ class BitWise extends Factory
      *
      * @return $this
      */
-    public function turnOn(): self
+    public function turnOn(string|array ...$bits): self
     {
-        $args = func_get_args();
+        $args = $bits;
 
         if (is_array($args[0])) {
             $args = $args[0];
@@ -85,9 +85,9 @@ class BitWise extends Factory
      *
      * @return $this
      */
-    public function turnOff(): self
+    public function turnOff(string|array ...$bits): self
     {
-        $args = func_get_args();
+        $args = $bits;
 
         if (is_array($args[0])) {
             $args = $args[0];
@@ -167,9 +167,9 @@ class BitWise extends Factory
      *
      * @return $this
      */
-    public function addBit(): self
+    public function addBit(string|array ...$bits): self
     {
-        $args = func_get_args();
+        $args = $bits;
 
         return $this->addBits(...$args);
     }
@@ -187,9 +187,9 @@ class BitWise extends Factory
      *
      * @return $this
      */
-    public function addBits(): self
+    public function addBits(string|array ...$bits): self
     {
-        $args = func_get_args();
+        $args = $bits;
 
         if (is_array($args[0])) {
             $args = $args[0];
