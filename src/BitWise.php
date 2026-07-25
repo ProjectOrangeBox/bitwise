@@ -258,7 +258,9 @@ class BitWise extends Factory
                 throw new \OverflowException("Cannot add bit '{$bit}': maximum number of bits ({$this->maximumBits}) exceeded.");
             }
             // ensure the value is not already assigned to another bit
-            if (in_array($value, $this->bits, true)) {
+            // 0 is exempt: it isn't a bit position, it's the "no bits set"
+            // sentinel, and the built in ALWAYS and NONE are both 0
+            if ($value !== 0 && in_array($value, $this->bits, true)) {
                 throw new \InvalidArgumentException("Cannot add bit '{$bit}': value '{$value}' is already assigned to another bit.");
             }
         }
