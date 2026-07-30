@@ -15,6 +15,7 @@ use orange\bitwise\exceptions\BitNotFound;
 class BitWise extends Factory
 {
     protected int $mask = 0;
+    /** @var array<string, int> bit name, upper-cased, to its integer value */
     protected array $bits = [];
     protected int $nextBit = 1;
     protected int $maximumBits = 32;
@@ -65,11 +66,7 @@ class BitWise extends Factory
      */
     public function turnOn(string|array ...$bits): self
     {
-        $args = $bits;
-
-        if (is_array($args[0])) {
-            $args = $args[0];
-        }
+        $args = $this->flattenBitNames($bits);
 
         foreach ($args as $bit) {
             $this->mask |= $this->getInt($bit);
@@ -87,11 +84,7 @@ class BitWise extends Factory
      */
     public function turnOff(string|array ...$bits): self
     {
-        $args = $bits;
-
-        if (is_array($args[0])) {
-            $args = $args[0];
-        }
+        $args = $this->flattenBitNames($bits);
 
         foreach ($args as $bit) {
             $this->mask &= $this->getInt($bit);
@@ -117,13 +110,47 @@ class BitWise extends Factory
     }
 
     /**
+     * Flatten the variadic bit arguments down to a plain list of names.
+     *
+     * turnOn(), turnOff() and addBits() all accept either a list of names or a
+     * single array of them. Each used to test only $bits[0], so a mixed call
+     * like turnOn('error', ['warning']) kept the array element and handed it to
+     * a method expecting a string. Every element is inspected now.
+     *
+     * Keys are array-key rather than int because a spread call can supply
+     * string keys; only the values are used.
+     *
+     * @param array<array-key, string|string[]> $bits
+     * @return list<string>
+     */
+    protected function flattenBitNames(array $bits): array
+    {
+        $names = [];
+
+        foreach ($bits as $bit) {
+            if (is_array($bit)) {
+                foreach ($bit as $name) {
+                    $names[] = $name;
+                }
+
+                continue;
+            }
+
+            $names[] = $bit;
+        }
+
+        return $names;
+    }
+
+    /**
      * Determine whether a bit exists and optionally fetch its integer value.
      *
      * @param string $bit Bit identifier to inspect.
      * @param bool $throwException When true, throw if the bit does not exist.
      * @param bool $returnInteger When true, return the bit's integer value instead of a boolean.
      *
-     * @return bool|int True when the bit exists, or the integer value when requested.
+     * @return ($returnInteger is true ? int : bool) True when the bit exists,
+     *     or the integer value when requested.
      *
      * @throws BitNotFound When the bit is missing and exception throwing is enabled.
      */
@@ -189,11 +216,7 @@ class BitWise extends Factory
      */
     public function addBits(string|array ...$bits): self
     {
-        $args = $bits;
-
-        if (is_array($args[0])) {
-            $args = $args[0];
-        }
+        $args = $this->flattenBitNames($bits);
 
         foreach ($args as $bit) {
             // register the bit with the next available integer value
